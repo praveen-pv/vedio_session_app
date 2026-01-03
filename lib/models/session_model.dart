@@ -17,9 +17,10 @@ class SessionModel {
     return SessionModel(
       id: id,
       title: data['title'] ?? '',
-      time: data['time'] ?? '',
-      status: data['status'] ?? 'upcoming',
+      time: data['startTime'] ?? '',
+      status: (data['status'] ?? 'upcoming').toString().toLowerCase(),
       duration: data['duration'] ?? 0,
     );
   }
+
 }

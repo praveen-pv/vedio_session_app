@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import '../models/session_model.dart';
@@ -30,9 +31,30 @@ class SessionController extends GetxController {
 
       sessions.assignAll(tempList);
     } catch (e) {
-      print("Error fetching sessions: $e");
+      if (kDebugMode) {
+        print("Error fetching sessions: $e");
+      }
     } finally {
       isLoading.value = false;
     }
   }
+
+
+  Future<void> joinSession(SessionModel session) async {
+    await _firestore.collection('sessions').doc(session.id).update({
+      'status': 'ongoing',
+    });
+  }
+
+
+  Future<void> endSession(SessionModel session, int durationInSeconds) async {
+    await _firestore.collection('sessions').doc(session.id).update({
+      'status': 'completed',
+      'duration': durationInSeconds,
+    });
+
+    fetchSessions(); // refresh list
+  }
+
+
 }
